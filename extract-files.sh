@@ -9,13 +9,13 @@
 function blob_fixup() {
     case "${1}" in
         vendor/lib/hw/camera.sdm660.so)
-            "${PATCHELF}" --add-needed "libcamera_sdm660_shim.so" "${2}"
+            grep -q "libcamera_sdm660_shim.so" "${2}" || "${PATCHELF}" --add-needed "libcamera_sdm660_shim.so" "${2}"
             ;;
         vendor/lib64/libgf_ca.so)
             sed -i 's|/system/etc/firmware|/vendor/firmware\x0\x0\x0\x0|g' "${2}"
             ;;
         vendor/lib/libMiWatermark.so)
-            "${PATCHELF}" --add-needed "libpiex-v29.so" "${2}"
+            grep -q "libpiex-v29.so" "${2}" || "${PATCHELF}" --add-needed "libpiex-v29.so" "${2}"
             ;;
     esac
 }
